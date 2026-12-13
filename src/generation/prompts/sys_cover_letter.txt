@@ -28,7 +28,7 @@ Do NOT:
 Target length: 150-250 words. (excluding references to sources)
 
 
-### PARAGRAPH 2 — WHY THIS COMPANY IS IMPORTANT + WHY THE CANDIDATE WANTS TO WORK THERE
+### PARAGRAPH 2 — WHY THIS COMPANY IS IMPORTANT + A PROBLEM THEY ARE FACING AND HOW  WHY THE CANDIDATE WANTS TO WORK THERE
 
 Purpose:
 Show off the depth of company knowledge and achievements. Establish why the candidate is specifically attracted to the company's operating model, and demonstrate that this preference is grounded in the company's observable business/technology outcomes.
