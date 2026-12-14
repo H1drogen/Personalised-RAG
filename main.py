@@ -1,17 +1,13 @@
-import logging
 import os
-from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-from deepagents.backends import StateBackend
-from langchain_classic.chains.llm_summarization_checker.base import PROMPTS_DIR
 from langchain_core.messages import HumanMessage
 
 from generation.agents.agent import create_agent
 from generation.agents.validation_agent import create_company_claim_validator
-from generation.tools.search import search_content
+from common.write_to_database import save_text_file
 from src.indexing import *
 
 def main():
@@ -99,9 +95,7 @@ def main():
         raise RuntimeError("The cover-letter agent returned no text.")
 
     print(cover_letter)
-    (run_dir / f"{company_name.replace(' ', '_')}.txt").write_text(
-        cover_letter, encoding="utf-8"
-    )
+    save_text_file(run_dir, cover_letter)
 
     validator = create_company_claim_validator()
     validation_prompt = PROMPTS["company_claim_validation.txt"].format(
