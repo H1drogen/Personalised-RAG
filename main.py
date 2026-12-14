@@ -39,20 +39,17 @@ def main():
     docs = load_context_docs("data/")
     docs = split_docs(docs)
     print(docs)
-    run_logger.info("Loaded and split %d candidate document chunks", len(docs))
 
     retriever = create_retriever(docs, embedding, k=k)
 
     company_name = input("Enter the target company name: ")
     role_title = input("Enter the target role title: ")
-    run_logger.info("Target company: %s; role: %s", company_name, role_title)
     job_description = input("Enter the job description: ")
 
     retrieved_context = retriever.invoke(
         f"{job_description}\n\nFind the most relevant candidate experiences based on this job description, "
         "skills, projects, and achievements"
     )
-    run_logger.info("Retrieved %d candidate context chunks", len(retrieved_context))
 
     candidate_evidence = "\n".join([
         f"- {doc.page_content}..."
@@ -60,7 +57,6 @@ def main():
     ])
 
     (run_dir / "RAG_context.txt").write_text(candidate_evidence, encoding="utf-8")
-    run_logger.info("Saved retrieved context")
 
     # The below tools cannot be created because the current architecture loads context immediately into context window, instead of allowing the agent to delegate and control chunking retrieval. This is a limitation of the current implementation and will be addressed in future iterations.
     # retriever_tool = retrieve_content
@@ -106,7 +102,6 @@ def main():
     (run_dir / f"{company_name.replace(' ', '_')}.txt").write_text(
         cover_letter, encoding="utf-8"
     )
-    run_logger.info("Saved generated cover letter")
 
     validator = create_company_claim_validator()
     validation_prompt = PROMPTS["company_claim_validation.txt"].format(
@@ -131,8 +126,6 @@ def main():
     (run_dir / "company_claim_validation.txt").write_text(
         validation_report, encoding="utf-8"
     )
-    run_logger.info("Saved company claim validation report")
-    run_logger.info("Run completed successfully")
 
 
 
