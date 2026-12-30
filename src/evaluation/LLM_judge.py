@@ -1,5 +1,18 @@
 import deepeval
-from deepeval.test_case import LLMTestCase
+from deepeval.test_case import LLMTestCase, SingleTurnParams
+from deepeval.metrics import GEval
+
+def create_accuracy_metric():
+    correctness_metric = GEval(
+        name="correctness",
+        criteria="Determine the extent to which points found in the 'expected output' can be found in the 'actual output'",
+        evaluation_steps=[
+            "Check whether elements of the expected output can be found in the actual output",
+            "You should penalise "],
+        evaluation_params=[SingleTurnParams.ACTUAL_OUTPUT, SingleTurnParams.EXPECTED_OUTPUT],
+        model='judge',
+        verbose_mode=True
+    )
 
 def run_LLM_judge(input, actual_output, expected_output):
     test_case = LLMTestCase(
@@ -12,4 +25,3 @@ def run_LLM_judge(input, actual_output, expected_output):
         ]
     )
     return test_case
-
