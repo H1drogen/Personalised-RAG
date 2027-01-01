@@ -35,7 +35,7 @@ def main():
     )
     embedding = get_embeddings(config)
 
-    docs = load_context_docs("data/")
+    docs = load_context_docs("context/")
     docs = split_docs(docs)
     print(docs)
 
@@ -120,6 +120,7 @@ def main():
 
 def improve_prompt():
     llm_model = init_chat_model(model="openai:gpt-5.5")
+
     model_callback(llm_model)
 
 

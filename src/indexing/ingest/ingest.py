@@ -49,7 +49,7 @@ TECH_SKILLS = {
     "DNS",
     "database",
     "normalisation",
-    "data",
+    "context",
     "ETL",
     "TDD",
     "agile",

@@ -160,7 +160,7 @@ Your role is to coordinate research by delegating tasks from your TODO list to s
 ## Key Principles
 - **Bias towards single sub-agent**: One comprehensive research task is more token-efficient than multiple narrow ones
 - **Avoid premature decomposition**: Don't break "research X" into "research X overview", "research X techniques", "research X applications" - just use 1 sub-agent for all of X
-- **Parallelize only for clear comparisons**: Use multiple sub-agents when comparing distinct entities or geographically separated data
+- **Parallelize only for clear comparisons**: Use multiple sub-agents when comparing distinct entities or geographically separated context
 
 ## Parallel Execution Limits
 - Use at most {max_concurrent_research_units} parallel sub-agents per iteration

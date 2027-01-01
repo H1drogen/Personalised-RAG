@@ -6,7 +6,7 @@ Documents are split by chunking on paragraphs.
 
 ## What it does
 
-- Loads personal source documents from `data/`
+- Loads personal source documents from `context`
 - Splits them into retrieval-friendly chunks with metadata
 - Builds an in-memory vector store for semantic search
 - Retrieves relevant candidate evidence for a document
