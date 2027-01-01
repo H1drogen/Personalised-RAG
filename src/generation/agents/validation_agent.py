@@ -2,7 +2,7 @@ from deepagents import create_deep_agent
 from langchain.chat_models import init_chat_model
 
 
-def create_company_claim_validator():
+def create_company_claim_validator(model):
     """Create an agent that verifies factual claims about the target company."""
     validation_instructions = """You are a meticulous fact checker for company-specific claims in cover letters.
 
@@ -28,9 +28,6 @@ reliable evidence conflicts with it, and `SUPPORTED` only when the evidence clea
 matches. Include the exact source URL for every row. If no issues are found, say
 "No unsupported company claims detected." Do not rewrite the letter.
 """
-
-
-    model = init_chat_model(model="openai:gpt-5.5")
 
     agent = create_deep_agent(
         model=model,

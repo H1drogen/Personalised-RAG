@@ -2,9 +2,11 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
+from langchain.chat_models import init_chat_model
 
 from langchain_core.messages import HumanMessage
 
+from evaluation.prompt_optimiser import model_callback
 from generation.agents.agent import create_agent
 from generation.agents.validation_agent import create_company_claim_validator
 from common.write_to_database import save_text_file
@@ -12,6 +14,7 @@ from src.indexing import *
 
 def main():
     load_dotenv()
+    model = init_chat_model(model="openai:gpt-5.5")
 
     run_dir = Path("logs")
     run_dir.mkdir(parents=True, exist_ok=False)
@@ -43,7 +46,7 @@ def main():
     job_description = input("Enter the job description: ")
 
     retrieved_context = retriever.invoke(
-        f"{job_description}\n\nFind the most relevant candidate experiences based on this job description, "
+        f"{job_description}\n\nFind the most relevant candidate experiences based on this job description,"
         "skills, projects, and achievements"
     )
 
@@ -66,9 +69,6 @@ def main():
             PROMPTS[var_name] = content
 
     SYSTEM_PROMPT = (
-        # + "\n\n"
-        # + "=" * 80
-        # + "\n\n" +
         PROMPTS["sys_cover_letter.txt"].format()
     )
 
@@ -83,9 +83,7 @@ def main():
         retrieved_context=candidate_evidence,
     )
 
-    result = agent.invoke(
-        {"messages": [HumanMessage(content=HUMAN_QUERY)]}
-    )
+    result = agent.invoke({"messages": [HumanMessage(content=HUMAN_QUERY)]})
 
     cover_letter = next(
         (msg.text for msg in reversed(result.get("messages", [])) if msg.text),
@@ -117,11 +115,13 @@ def main():
     if validation_report is None:
         raise RuntimeError("The company-claim validator returned no report.")
 
-    (run_dir / "company_claim_validation.txt").write_text(
-        validation_report, encoding="utf-8"
-    )
+    (run_dir / "company_claim_validation.txt").write_text(validation_report, encoding="utf-8")
 
+
+def improve_prompt():
+    llm_model = init_chat_model(model="openai:gpt-5.5")
+    model_callback(llm_model)
 
 
 if __name__ == "__main__":
-    main()
+    improve_prompt()
