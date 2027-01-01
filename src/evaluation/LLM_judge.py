@@ -14,14 +14,11 @@ def create_accuracy_metric():
         verbose_mode=True
     )
 
-def run_LLM_judge(input, actual_output, expected_output):
+def run_LLM_judge(input, actual_output, expected_output, context):
     test_case = LLMTestCase(
-        input="I'm on an F-1 visa, gow long can I stay in the US after graduation?",
-        actual_output="You can stay up to 30 days after completing your degree.",
-        expected_output="You can stay up to 60 days after completing your degree.",
-        retrieval_context=[
-            """If you are in the U.S. on an F-1 visa, you are allowed to stay for 60 days after completing
-            your degree, unless you have applied for and been approved to participate in OPT."""
-        ]
+        input=input,
+        actual_output=actual_output,
+        expected_output=expected_output,
+        retrieval_context=context
     )
     return test_case
