@@ -1,4 +1,8 @@
 context/
+!/context/add_context_here.md
+
+/historics/*
+!/historics/add_evaluation_data_here.md
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
